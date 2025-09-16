@@ -101,34 +101,36 @@ const PetOwnerPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Lost Pets</h2>
-          <p className="text-gray-600">Report and manage your lost pets</p>
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+            Lost Pets
+          </h2>
+          <p className="text-gray-600 text-lg mt-1">Report and manage your lost pets</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-4 py-2 rounded-lg hover:from-orange-600 hover:to-pink-600 transition-colors"
+          className="flex items-center space-x-3 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl hover:from-orange-600 hover:to-red-600 transition-all duration-300 shadow-lg hover:shadow-xl font-semibold transform hover:scale-105"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-5 h-5" />
           <span>Report Lost Pet</span>
         </button>
       </div>
 
       {/* Upload Form */}
       {showForm && (
-        <div className="bg-white rounded-lg shadow-lg p-6 border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Report Lost Pet</h3>
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-white/30 animate-in slide-in-from-top">
+          <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Report Lost Pet</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <input
               type="text"
               name="name"
               placeholder="Pet Name"
               value={formData.name}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
               required
             />
             <input
@@ -137,7 +139,7 @@ const PetOwnerPage: React.FC = () => {
               placeholder="Pet Type (Dog, Cat, etc.)"
               value={formData.pet_type}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
               required
             />
             <input
@@ -146,7 +148,7 @@ const PetOwnerPage: React.FC = () => {
               placeholder="Breed"
               value={formData.breed}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
             />
             <input
               type="text"
@@ -154,7 +156,7 @@ const PetOwnerPage: React.FC = () => {
               placeholder="Color"
               value={formData.color}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
             />
             <input
               type="number"
@@ -162,7 +164,7 @@ const PetOwnerPage: React.FC = () => {
               placeholder="Age (years)"
               value={formData.age}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
             />
             <input
               type="text"
@@ -170,7 +172,7 @@ const PetOwnerPage: React.FC = () => {
               placeholder="City"
               value={formData.city}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
             />
             <input
               type="text"
@@ -178,70 +180,73 @@ const PetOwnerPage: React.FC = () => {
               placeholder="State"
               value={formData.state}
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium"
             />
             <input
               type="file"
               name="image"
               accept="image/*"
               onChange={handleChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              className="px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100"
             />
             <textarea
               name="description"
               placeholder="Description (last seen location, behavior, etc.)"
               value={formData.description}
               onChange={handleChange}
-              className="md:col-span-2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              rows={3}
+              className="md:col-span-2 px-6 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-400 transition-all duration-300 font-medium resize-none"
+              rows={4}
             />
-            <div className="md:col-span-2 flex space-x-3">
+            <div className="md:col-span-2 flex space-x-4">
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="flex-1 px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                className="flex-1 px-6 py-3 text-gray-700 bg-gray-100 rounded-xl hover:bg-gray-200 transition-all duration-300 font-semibold"
               >
                 Cancel
               </button>
               <button
-                type="submit"
+                onClick={handleSubmit}
                 disabled={loading}
-                className="flex-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-lg hover:from-orange-600 hover:to-pink-600 transition-colors disabled:opacity-50"
+                className="flex-1 px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl hover:from-orange-600 hover:to-red-600 transition-all duration-300 disabled:opacity-50 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 {loading ? 'Reporting...' : 'Report Pet'}
               </button>
             </div>
-          </form>
+          </div>
         </div>
       )}
 
       {/* Pets List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {pets.map((pet) => (
-          <div key={pet.id} className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+          <div key={pet.id} className="group bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg overflow-hidden border border-white/30 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
             {pet.image && (
-              <img
-                src={pet.image}
-                alt={pet.name}
-                className="w-full h-48 object-cover"
-              />
+              <div className="relative overflow-hidden">
+                <img
+                  src={pet.image}
+                  alt={pet.name}
+                  className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
             )}
-            <div className="p-4">
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">{pet.name}</h3>
-                <span className="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded-full">
+            <div className="p-6">
+              <div className="flex justify-between items-start mb-3">
+                <h3 className="text-xl font-bold text-gray-900">{pet.name}</h3>
+                <span className="bg-gradient-to-r from-red-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md animate-pulse">
                   Lost
                 </span>
               </div>
-              <p className="text-gray-600 text-sm mb-2">{pet.pet_type} • {pet.breed}</p>
-              <p className="text-gray-600 text-sm mb-3">{pet.description}</p>
-              <div className="flex items-center text-gray-500 text-xs space-x-4">
-                <div className="flex items-center space-x-1">
-                  <MapPin className="w-3 h-3" />
+              <p className="text-gray-600 font-medium mb-2">{pet.pet_type} • {pet.breed}</p>
+              <p className="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed">{pet.description}</p>
+              <div className="flex items-center text-gray-500 text-sm space-x-6">
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4 text-orange-500" />
                   <span>{pet.city}, {pet.state}</span>
                 </div>
-                <div className="flex items-center space-x-1">
-                  <Calendar className="w-3 h-3" />
+                <div className="flex items-center space-x-2">
+                  <Calendar className="w-4 h-4 text-orange-500" />
                   <span>{new Date(pet.created_date).toLocaleDateString()}</span>
                 </div>
               </div>
@@ -251,10 +256,12 @@ const PetOwnerPage: React.FC = () => {
       </div>
 
       {pets.length === 0 && (
-        <div className="text-center py-12">
-          <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No lost pets reported</h3>
-          <p className="text-gray-600">Click "Report Lost Pet" to add your first pet.</p>
+        <div className="text-center py-16">
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-12 shadow-lg border border-white/30 max-w-md mx-auto">
+            <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-6" />
+            <h3 className="text-xl font-bold text-gray-900 mb-3">No lost pets reported</h3>
+            <p className="text-gray-600">Click "Report Lost Pet" to add your first pet.</p>
+          </div>
         </div>
       )}
     </div>

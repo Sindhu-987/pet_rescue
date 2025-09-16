@@ -149,33 +149,36 @@ const Register: React.FC = () => {
       setMessage('Account created successfully! Please login to continue.');
       setTimeout(() => navigate('/login'), 1500);
     } catch (error: unknown) {
-  console.error('Registration error:', error);
+      console.error('Registration error:', error);
 
-  if (error instanceof Error) {
-    setMessage(error.message);
-  } else {
-    setMessage('Registration failed. Please try again.');
-  }
-}
- finally {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage('Registration failed. Please try again.');
+      }
+    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <motion.div
-  initial={{ opacity: 0, scale: 0.95 }}
-  animate={{ opacity: 1, scale: 1 }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
-  className="flex items-center justify-center min-h-screen bg-gray-50 px-6"
->
- <div
-  className="w-[92%] max-w-5xl scale-95 bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 flex overflow-hidden"
->
-
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="w-full max-w-6xl bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden"
+      >
+        <div className="flex flex-col lg:flex-row min-h-[700px]">
+          
           {/* Left Side - Image Carousel */}
-          <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden min-w-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-sky-500/20 z-10"></div>
+          <motion.div 
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:w-1/2 relative overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-red-500/20 z-10"></div>
             
             <AnimatePresence mode="wait">
               <motion.div
@@ -189,7 +192,7 @@ const Register: React.FC = () => {
                 <img
                   src={petImages[currentImageIndex].url}
                   alt="Pet reunion story"
-                  className="w-full h-full object-cover"  /* removed scale-95 to avoid overflow */
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
               </motion.div>
@@ -228,17 +231,33 @@ const Register: React.FC = () => {
                 />
               ))}
             </div>
-          </div>
+
+            {/* FurryFinder Brand Overlay */}
+            <div className="absolute top-6 left-6 z-20">
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 border border-white/30">
+                <div className="flex items-center mb-2">
+                  <Heart className="w-5 h-5 text-white mr-2" />
+                  <span className="text-white font-bold text-lg">FurryFinder</span>
+                </div>
+                <p className="text-white/90 text-xs">Every pet deserves a loving home</p>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Right Side - Registration Form */}
-          <div className="w-full lg:w-1/2 p-4 lg:p-8 flex flex-col justify-center min-w-0">
+          <motion.div 
+            initial={{ x: 50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="lg:w-1/2 p-6 lg:p-8 flex flex-col justify-center"
+          >
             {/* Header */}
             <div className="text-center mb-6">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                className="w-12 h-12 bg-gradient-to-r from-orange-500 to-sky-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg"
+                transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg"
               >
                 <Heart className="w-6 h-6 text-white" />
               </motion.div>
@@ -246,7 +265,7 @@ const Register: React.FC = () => {
               <motion.h1
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
+                transition={{ delay: 0.6, duration: 0.6 }}
                 className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2"
               >
                 Create Your Account
@@ -255,10 +274,10 @@ const Register: React.FC = () => {
               <motion.p
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
+                transition={{ delay: 0.7, duration: 0.6 }}
                 className="text-gray-600 text-base"
               >
-                Join PetRescue and help pets find their way home
+                Join FurryFinder and help pets find their way home
               </motion.p>
             </div>
 
@@ -289,7 +308,7 @@ const Register: React.FC = () => {
             <motion.div
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
               className="backdrop-blur-xl bg-white/70 rounded-2xl p-6 shadow-2xl border border-white/20 max-h-[450px] overflow-y-auto"
             >
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -552,7 +571,7 @@ const Register: React.FC = () => {
                   disabled={loading}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-orange-500 to-sky-500 text-white py-3 px-4 rounded-xl font-semibold text-base hover:from-orange-600 hover:to-sky-600 focus:outline-none focus:ring-2 focus:ring-orange-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
+                  className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-4 rounded-xl font-semibold text-base hover:from-orange-600 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-orange-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -570,7 +589,7 @@ const Register: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
+              transition={{ delay: 0.9, duration: 0.6 }}
               className="text-center mt-4"
             >
               <p className="text-gray-600 text-sm">
@@ -583,11 +602,11 @@ const Register: React.FC = () => {
                 </Link>
               </p>
             </motion.div>
-          </div>
-              </div>
-    </motion.div>
+          </motion.div>
+        </div>
+      </motion.div>
+    </div>
   );
 };
-
 
 export default Register;
